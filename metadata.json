@@ -1,0 +1,6 @@
+{
+  "name": "RC-50 Loop Station",
+  "description": "Landscape multi-track stereo guitar loop station inspired by the BOSS RC-50 with three independent phrases, rhythm guide, patch memory, audio interface routing, and USB/Bluetooth footswitch control.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

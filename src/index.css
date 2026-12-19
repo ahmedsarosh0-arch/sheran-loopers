@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: #111214;
+    touch-action: manipulation;
+  }
+}
+
+/* Hardware Chassis Surface Textures */
+.rc-chassis {
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255, 255, 255, 0.055), transparent 70%),
+    linear-gradient(180deg, #27272b 0%, #1d1e22 52%, #17181b 100%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    0 2px 0 rgba(255, 255, 255, 0.08) inset,
+    0 -2px 0 rgba(0, 0, 0, 0.6) inset;
+}
+
+.rc-red-side {
+  background: linear-gradient(180deg, #a81c22 0%, #861318 48%, #5e0c10 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 160, 160, 0.28),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.rc-lcd-screen {
+  background:
+    linear-gradient(180deg, #9eb86b 0%, #8ea85a 48%, #839d51 100%);
+  box-shadow:
+    inset 0 3px 10px rgba(24, 34, 12, 0.45),
+    inset 0 -1px 0 rgba(215, 240, 155, 0.25);
+  color: #1a240b;
+  text-shadow: 0 1px 0 rgba(205, 232, 140, 0.22);
+}
+
+.rc-lcd-grid {
+  background-image:
+    linear-gradient(rgba(26, 36, 11, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 36, 11, 0.055) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.rc-pedal-surface {
+  background: linear-gradient(180deg, #2d2e33 0%, #202125 60%, #17181c 100%);
+  box-shadow:
+    0 6px 0 #0c0d0f,
+    0 10px 18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.5);
+  transition: transform 65ms ease-out, box-shadow 65ms ease-out;
+}
+
+.rc-pedal-surface:active,
+.rc-pedal-pressed {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #0c0d0f,
+    0 4px 8px rgba(0, 0, 0, 0.55),
+    inset 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.rc-rubber-tread {
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 2px,
+    rgba(0, 0, 0, 0.35) 2px,
+    rgba(0, 0, 0, 0.35) 6px
+  );
+}
+
+.rc-hw-btn {
+  background: linear-gradient(180deg, #3c3e45 0%, #2a2c31 100%);
+  box-shadow:
+    0 2px 0 #0f1012,
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 70ms ease-out, background 120ms ease;
+}
+
+.rc-hw-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #0f1012;
+}
+
+.rc-led-red-on {
+  background: radial-gradient(circle at 38% 35%, #ff9999 0%, #ef4444 45%, #991b1b 100%);
+  box-shadow: 0 0 10px 2px rgba(239, 68, 68, 0.8), 0 0 22px 4px rgba(239, 68, 68, 0.38);
+}
+
+.rc-led-green-on {
+  background: radial-gradient(circle at 38% 35%, #bbf7d0 0%, #22c55e 45%, #15803d 100%);
+  box-shadow: 0 0 10px 2px rgba(34, 197, 94, 0.8), 0 0 22px 4px rgba(34, 197, 94, 0.35);
+}
+
+.rc-led-amber-on {
+  background: radial-gradient(circle at 38% 35%, #fef08a 0%, #f59e0b 45%, #b45309 100%);
+  box-shadow: 0 0 10px 2px rgba(245, 158, 11, 0.8), 0 0 22px 4px rgba(245, 158, 11, 0.35);
+}
+
+.rc-led-off {
+  background: radial-gradient(circle at 38% 35%, #3a3434 0%, #1c1b1d 70%, #121214 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes rc-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+.rc-led-blink {
+  animation: rc-blink 0.36s steps(1, end) infinite;
+}
+
+.rc-screw {
+  background: radial-gradient(circle at 35% 30%, #71717a 0%, #3f3f46 55%, #18181b 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.7);
+}
